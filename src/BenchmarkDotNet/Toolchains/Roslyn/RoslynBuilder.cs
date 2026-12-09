@@ -55,7 +55,7 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
 
             await File.WriteAllTextAsync(
                 artifactsPaths.BuildScriptFilePath,
-                prefix + string.Join(" ", list),
+                prefix + string.Join(" ", list) + Environment.NewLine + KeepConsoleOpenWhenDoubleClicked,
                 cancellationToken
             ).ConfigureAwait(false);
         }

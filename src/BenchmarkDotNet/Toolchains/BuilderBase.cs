@@ -103,6 +103,16 @@ public abstract class BuilderBase : IBuilder
         => Path.Combine(buildArtifactsDirectoryPath, $"{programName}{GetCodeFileExtension()}");
 
     /// <summary>
+    /// On Windows, a line to append to the generated build script that keeps the console window open
+    /// when the script is started by double-clicking it, so the build output stays visible.
+    /// It does nothing when the script is run from an existing command prompt.
+    /// </summary>
+    internal static string KeepConsoleOpenWhenDoubleClicked
+        => OsDetector.IsWindows()
+            ? "echo %CMDCMDLINE% | findstr /i /c:\"%~nx0\" >nul && pause"
+            : string.Empty;
+
+    /// <summary>
     /// returns a path to the script that reproduces the build
     /// </summary>
     [PublicAPI]

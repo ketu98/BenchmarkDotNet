@@ -165,7 +165,10 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                 ? DotNetCliCommand.GetPublishCommand(artifactsPaths, buildPartition, file, tfm, ExtraArguments)
                 : DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, file, tfm, ExtraArguments);
 
-            var content = new StringBuilder(300).AppendLine($"call {cli} {command}").ToString();
+            var content = new StringBuilder(300)
+                .AppendLine($"call {cli} {command}")
+                .AppendLine(KeepConsoleOpenWhenDoubleClicked)
+                .ToString();
 
             return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content, cancellationToken));
         }
